@@ -3,7 +3,7 @@
  * Checks that destinationCity is non-empty, weightKg is a number, and serviceType is valid.
  */
 const validateParcel = (req, res, next) => {
-  const { destinationCity, weightKg, serviceType } = req.body;
+  const { destinationCity, weightKg, serviceType } = req.body || {};
   const errors = [];
 
   if (typeof destinationCity !== 'string' || destinationCity.trim().length === 0) {

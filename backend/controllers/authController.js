@@ -9,7 +9,7 @@ const Customer = require('../models/Customer');
  */
 const register = async (req, res, next) => {
   try {
-    const { name, email, password, phone } = req.body;
+    const { name, email, password, phone } = req.body || {};
 
     if (!password || typeof password !== 'string' || password.trim().length < 6) {
       return res.status(400).json({
@@ -50,7 +50,7 @@ const register = async (req, res, next) => {
  */
 const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     if (!email || !password) {
       return res.status(400).json({

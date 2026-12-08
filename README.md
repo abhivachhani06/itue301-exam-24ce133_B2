@@ -226,7 +226,9 @@ The SwiftParcel API reaches **Level 2** of the Richardson Maturity Model. It org
 | Build State | Main JS Bundle | Gzip Size | Lazy Chunk (`AgentPanel`) |
 | :--- | :--- | :--- | :--- |
 | Before `React.lazy()` | `184.71 kB` (`index-gK_5hEVk.js`) | `58.83 kB` | None (bundled in main JS) |
-| After `React.lazy()` + `Suspense` | `182.43 kB` (`index-C5mSfChd.js`) | `58.68 kB` | `3.61 kB` (`AgentPanel-DdLyAW9U.js`, gzip `1.42 kB`) |
+| After `React.lazy()` + `Suspense` | `182.43 kB` (`index-C4EPDwIP.js`) | `58.68 kB` | `3.61 kB` (`AgentPanel-C-Iytw1Q.js`, gzip `1.42 kB`) |
+
+`AgentPanel` is loaded dynamically using `React.lazy(() => import('./pages/AgentPanel'))` and `<Suspense fallback={<LoadingSpinner message="Loading agent tools…" />}>`, so customer visits to `/`, `/book`, and `/my-parcels` never download the agent bundle until `/agent` is opened.
 
 ### 2. In-Memory Cache (`node-cache`) Timing Measurements (`GET /api/v1/hubs`)
 
@@ -259,3 +261,18 @@ Actual observed server console output:
 ## Scaling Analysis
 
 If SwiftParcel runs across three backend instances behind a load balancer, `node-cache` and the in-process `EventEmitter` break because in-process memory is isolated per instance: updating a hub on Instance A only invalidates Instance A's cache, leaving Instances B and C serving stale hub data, while events emitted on one instance cannot be consumed by workers on another. To preserve **stateless service design** and enable safe horizontal scaling, replace `node-cache` with a shared distributed cache like **Redis** (centralized TTL and invalidation) and replace the in-process `EventEmitter` with a shared message broker such as **RabbitMQ** or **Apache Kafka** so any instance can handle requests and process notifications reliably.
+
+---
+
+## Screenshots & Examination Report
+
+- **Examination Report:** [`24CE133_SetA_Report.pdf`](./24CE133_SetA_Report.pdf)
+- **Screenshots Directory (`screenshots/`):**
+  - `01_my_parcels_dashboard.png` — Captured (`MyParcelsPage` showing `ParcelCard`s, status badges, and status filter)
+  - `02_postman_booking_201.png` — Pending manual Postman capture
+  - `03_postman_error_400_409.png` — Pending manual Postman capture
+  - `04_agentpanel_production_chunk.png` — Pending manual terminal build capture
+  - `05_slow3g_lazy_loading.png` — Pending manual Chrome DevTools (Slow 3G) capture
+  - `06_cache_miss_hit.png` — Pending manual Postman `X-Cache` header capture
+  - `07_eventemitter_async_logs.png` — Pending manual backend console log capture
+  - `08_mongodb_saved_parcel.png` — Pending manual MongoDB Compass capture

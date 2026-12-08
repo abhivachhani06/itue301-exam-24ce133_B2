@@ -26,7 +26,7 @@ const findParcelByIdOrTracking = async (identifier) => {
  */
 const bookParcel = async (req, res, next) => {
   try {
-    const { originHubId, destinationCity, weightKg, serviceType = 'standard' } = req.body;
+    const { originHubId, destinationCity, weightKg, serviceType = 'standard' } = req.body || {};
 
     if (!originHubId) {
       return res.status(400).json({
@@ -155,7 +155,7 @@ const cancelParcel = async (req, res, next) => {
  */
 const updateParcelStatus = async (req, res, next) => {
   try {
-    const { status: nextStatus } = req.body;
+    const { status: nextStatus } = req.body || {};
 
     if (!nextStatus) {
       return res.status(400).json({
