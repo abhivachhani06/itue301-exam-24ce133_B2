@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: e0d89f1a-8bad-49d7-875b-a9266884efd9
+
+localResources:
+  collections:
+    - ../SwiftParcel_SetA.postman_collection.json
